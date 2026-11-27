@@ -1,0 +1,5 @@
+onboarding = false
+
+[keys]
+# Toggle full screen (zoom) for the focused pane
+zoom = ["prefix+z", "ctrl+alt+z"]

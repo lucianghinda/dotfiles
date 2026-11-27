@@ -1,0 +1,10 @@
+{
+  "zoom": 1,
+  "sounds": {
+    "enabled": true
+  },
+  "font_size": 17,
+  "font_ligatures": false,
+  "ui_font": "Atkinson Hyperlegible",
+  "minimum_contrast": 1
+}

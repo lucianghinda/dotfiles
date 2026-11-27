@@ -1,0 +1,72 @@
+#!/bin/bash
+
+# Configuration: Set your notes folder here
+NOTES_FOLDER="${NOTES_FOLDER:-$HOME/notes}"
+
+usage() {
+    echo "Usage: $0 <folder-path>"
+    echo "Example: $0 /home/user/my-project"
+    echo ""
+    echo "Configuration:"
+    echo "  Set NOTES_FOLDER environment variable to change notes location"
+    echo "  Current notes folder: $NOTES_FOLDER"
+}
+
+# Require the folder argument
+if [ -z "$1" ]; then
+    usage
+    exit 1
+fi
+
+# Resolve folder path
+FOLDER=$(realpath "$1" 2>/dev/null)
+if [ ! -d "$FOLDER" ]; then
+    echo "Error: Folder '$1' does not exist"
+    exit 1
+fi
+
+# Create notes folder if it doesn't exist
+mkdir -p "$NOTES_FOLDER"
+
+# Generate date-based note filename
+DATE=$(date +%Y-%m-%d)
+NOTE_FILE="$NOTES_FOLDER/note-$DATE.md"
+
+# Create the note file if it doesn't exist
+if [ ! -f "$NOTE_FILE" ]; then
+    echo "Creating new note: $NOTE_FILE"
+    cat > "$NOTE_FILE" << EOF
+# Notes for $DATE
+
+EOF
+fi
+
+# Layout configuration
+LAYOUT_DIR="$HOME/.config/zellij"
+TEMPLATE_LAYOUT="$LAYOUT_DIR/review-repo.kdl"
+TEMP_DIR=$(mktemp -d "${TMPDIR:-/tmp}/review-repo.XXXXXX") || exit 1
+TEMP_LAYOUT="$TEMP_DIR/layout.kdl"
+trap 'rm -rf "$TEMP_DIR"' EXIT
+
+# Check if template layout exists
+if [ ! -f "$TEMPLATE_LAYOUT" ]; then
+    echo "Error: Template layout not found at $TEMPLATE_LAYOUT"
+    echo "Please create the layout file first."
+    exit 1
+fi
+
+# Create temporary layout with actual note path
+# Escape characters that are special in a sed replacement: | & \
+NOTE_FILE_ESCAPED=$(printf "%s" "$NOTE_FILE" | sed 's/[|&\\]/\\&/g')
+sed "s|\$NOTE_PATH|$NOTE_FILE_ESCAPED|g" "$TEMPLATE_LAYOUT" > "$TEMP_LAYOUT"
+
+# Change to the target directory and start Zellij
+cd "$FOLDER" || exit 1
+
+echo "Starting Zellij..."
+echo "  Working directory: $FOLDER"
+echo "  Note file: $NOTE_FILE"
+
+zellij --layout "$TEMP_LAYOUT"
+
+

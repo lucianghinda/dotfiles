@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/jesseduffield/lazygit/master/schema/config.json
+
+gui:
+  theme:
+    activeBorderColor: ["cyan", "bold"]
+    inactiveBorderColor: ["default"]
+    selectedLineBgColor: ["black"]
+    optionsTextColor: ["blue"]
+  mouseEvents: false
+  showFileIcons: true
+
+git:
+  pagers:
+    - pager: delta --dark --paging=never --line-numbers
+  autoFetch: true
+  autoRefresh: true
+  fetchAll: true
+
+refresher:
+  refreshInterval: 10
+  fetchInterval: 60
+
+keybinding:
+  universal:
+    prevItem: k
+    nextItem: j
+    prevBlock: h
+    nextBlock: l
+    scrollUpMain: <c-u>
+    scrollDownMain: <c-d>
+    togglePanel: <tab>
+    return: <esc>

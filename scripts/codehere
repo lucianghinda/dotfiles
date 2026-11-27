@@ -1,28 +1,40 @@
 #!/bin/bash
 
-# Check if a folder path was provided
+usage() {
+    echo "Usage: $0 <folder-path> [llm-agent]"
+    echo "Example: $0 /home/user/my-project claude"
+}
+
+# Require the folder argument
 if [ -z "$1" ]; then
-    echo "Usage: $0 <folder-path>"
-    echo "Example: $0 /home/user/my-project"
+    usage
     exit 1
 fi
 
-# Get the absolute path of the folder
+# Resolve folder path
 FOLDER=$(realpath "$1" 2>/dev/null)
 
-# Check if the folder exists
 if [ ! -d "$FOLDER" ]; then
     echo "Error: Folder '$1' does not exist"
     exit 1
 fi
 
-# Path to the layout file (adjust if needed)
-LAYOUT_FILE="$HOME/.config/zellij/dev-layout.kdl"
+# Determine which LLM agent layout to use (defaults to codex)
+AGENT="${2:-codex}"
+AGENT=$(printf "%s" "$AGENT" | tr "[:upper:]" "[:lower:]")
+LAYOUT_DIR="$HOME/.config/zellij"
+LAYOUT_FILE="$LAYOUT_DIR/dev-layout-${AGENT}.kdl"
 
-# Check if layout file exists
+# Fall back to the generic layout file if the agent-specific one is missing
 if [ ! -f "$LAYOUT_FILE" ]; then
-    echo "Error: Layout file not found at $LAYOUT_FILE"
-    exit 1
+    FALLBACK_LAYOUT="$LAYOUT_DIR/dev-layout.kdl"
+    if [ -f "$FALLBACK_LAYOUT" ]; then
+        echo "Warning: Layout for agent '$AGENT' not found; falling back to $FALLBACK_LAYOUT"
+        LAYOUT_FILE="$FALLBACK_LAYOUT"
+    else
+        echo "Error: Layout for agent '$AGENT' not found at $LAYOUT_FILE"
+        exit 1
+    fi
 fi
 
 # Change to the target directory and start Zellij

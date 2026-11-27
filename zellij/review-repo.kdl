@@ -1,0 +1,25 @@
+copy_on_select true
+copy_command "pbcopy"
+
+keybinds {
+  normal {
+    bind "Ctrl o" { SwitchToMode "pane"; }
+  }
+}
+
+layout {
+    pane split_direction="vertical" {
+        pane size="60%" {
+            pane command="nvim" {
+                args "."
+            }
+        }
+        pane size="40%" {
+            pane command="nvim" {
+                // This will be replaced by the script with the actual note path
+                args "$NOTE_PATH"
+            }
+        }
+    }
+}
+

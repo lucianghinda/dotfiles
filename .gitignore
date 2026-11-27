@@ -1,3 +1,27 @@
 tags
 /tags
 /tags/*
+
+# Never commit machine-only files or secrets
+*.local
+*.bak
+*.bak-*
+.env*
+*token*
+*secret*
+*.pem
+*.key
+.DS_Store
+id_*
+*_rsa*
+*.p12
+*.pfx
+*.kdbx
+.netrc
+.npmrc
+hosts.yml
+credentials*
+*history*
+.envrc
+.claude/
+.codex/

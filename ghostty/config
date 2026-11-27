@@ -1,3 +1,15 @@
+# Ghostty config. Docs: https://ghostty.org/docs/config
+# Installed to ~/.config/ghostty/config
+
+font-family = "Atkynson Mono Nerd Font Propo"
+font-size = 19
+font-thicken
+window-padding-x = 15
+# theme = dark:Hurtado,light:AtomOneLight
+
+keybind = shift+enter=text:\n
+
+# Free these keys for zellij / herdr / nvim
 keybind = ctrl+s=unbind
 keybind = cmd+n=unbind
 keybind = cmd+c=unbind

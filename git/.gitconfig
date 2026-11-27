@@ -32,3 +32,6 @@
 #     email = you@example.com
 [include]
   path = ~/.gitconfig.local
+[user]
+	email = lucianghinda@users.noreply.github.com
+	name = Lucian Ghinda

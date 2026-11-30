@@ -36,8 +36,11 @@ if command -v brew >/dev/null; then
   fi
 fi
 
-# Machine-only settings: secrets, DEFAULT_RUBY, extra PATH entries
+# Machine-only settings: DEFAULT_RUBY, extra PATH entries
 [ -f ~/.zshrc.local ] && source ~/.zshrc.local
+
+# Machine-only settings: DEFAULT_RUBY, extra PATH entries
+[ -f ~/.zshrc.secrets.local ] && source ~/.zshrc.secrets.local
 
 # Default Ruby (set DEFAULT_RUBY=ruby-x.y.z in ~/.zshrc.local)
 [ -n "$DEFAULT_RUBY" ] && typeset -f chruby >/dev/null && chruby "$DEFAULT_RUBY"

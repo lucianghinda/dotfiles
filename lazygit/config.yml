@@ -8,18 +8,15 @@ gui:
     optionsTextColor: ["blue"]
   mouseEvents: false
   showFileIcons: true
-
 git:
-  pagers:
-    - pager: delta --dark --paging=never --line-numbers
+  diffRenderers:
+    - command: delta --dark --paging=never --line-numbers
   autoFetch: true
   autoRefresh: true
   fetchAll: true
-
 refresher:
   refreshInterval: 10
   fetchInterval: 60
-
 keybinding:
   universal:
     prevItem: k

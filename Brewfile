@@ -89,6 +89,7 @@ brew "lazycut"
 
 # Apps
 cask "ghostty"
+cask "rectangle"
 cask "claude-code@latest"
 cask "copilot-cli"
 cask "agentsview"

@@ -25,6 +25,7 @@ brew "cloc"
 
 # Editor
 brew "neovim"
+brew "tree-sitter-cli"
 
 # Git
 brew "git"

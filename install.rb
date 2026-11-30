@@ -15,7 +15,7 @@ HOME = Dir.home
 CONFIG = File.join(HOME, ".config")
 # Remote code is pinned to a known commit. Update the commit on purpose, after review.
 NVIM_REPO = "https://github.com/lucianghinda/neovim-ruby-rails-config.git"
-NVIM_COMMIT = "1a99ec719bad219edac3594086a7e693b731b6b0"
+NVIM_COMMIT = "995d446a0d676b75afedd547bc1f529e928b94c4"
 OMZ_REPO = "https://github.com/ohmyzsh/ohmyzsh.git"
 OMZ_COMMIT = "abfce729ab56543b976b08ef34a54b3dc57601a4"
 STAMP = Time.now.strftime("%Y%m%d%H%M%S")

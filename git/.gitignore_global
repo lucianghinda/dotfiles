@@ -24,3 +24,5 @@ Thumbs.db
 *.local
 *.pem
 *.key
+
+**/.claude/.cc-writes/
